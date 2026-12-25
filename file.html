@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Your complete personnel file</title><link rel="stylesheet" href="app.css"></head>
+<body><div class="w"><nav class="top site"><a href="./">Non-Human Resources</a></nav>
+<div class="site" style="padding:20px 0 34px"><h2 id="h">Your file</h2><p id="m"></p>
+<div class="acts" id="a" hidden><button class="btn" id="pdf">Download the PDF</button><button class="btn" id="copy" style="background:#fff">Copy the link to this file</button></div>
+<p class="note" id="tip" hidden>If the download does not start, open this page in Safari or Chrome. Apps such as Instagram block downloads. Keep the link: it opens the file on any device. The photo and your own written note stay on this device only.</p></div>
+<div class="files" id="files"></div><div class="end" id="s"></div></div>
+<script src="config.js"></script><script src="content.js"></script><script src="vendor/html2canvas.min.js"></script><script src="vendor/jspdf.umd.min.js"></script><script src="doc.js"></script>
+<script>{
+const $ = i => document.getElementById(i), sid = new URLSearchParams(location.search).get("session_id") || "";
+const paid = /^cs_(live|test)_\w{10,}$/.test(sid), code = location.hash.slice(1);
+const saved = store.get(), linked = code ? decodeOrder(code) : null;
+// The saved copy has the photo. Use it unless the link is for a different pet.
+const d = valid(saved) && (!linked || encodeOrder({ ...saved, src: linked.src }) === encodeOrder(linked)) ? saved : linked;
+if (CONFIG.support) $("s").textContent = "Problem with your file? Write to " + CONFIG.support + ".";
+if (!paid) { $("h").textContent = "This page needs a receipt."; $("m").innerHTML = 'Open it from the payment page, or <a href="./">start a review</a>.'; }
+else if (!valid(d)) { $("h").textContent = "Thank you. The payment went through."; $("m").textContent = "This browser does not have your answers. Open this page in the browser where you made the review, or write to us with your receipt and we will send the file."; }
+else {
+  $("h").textContent = d.name + "’s complete file"; $("m").textContent = "Thank you. All five pages are below.";
+  $("a").hidden = $("tip").hidden = false; $("files").innerHTML = buildSheets(d).join("");
+  const link = location.origin + location.pathname + "?session_id=" + sid + "#" + encodeOrder(d);
+  history.replaceState(null, "", link);
+  $("pdf").onclick = async () => { const b = $("pdf"); b.disabled = true; try { await savePdf(d, i => b.textContent = `Making page ${i} of 5`); b.textContent = "Download again"; } catch { b.textContent = "Download failed. Try again"; } b.disabled = false; };
+  $("copy").onclick = async () => { try { await navigator.clipboard.writeText(link); $("copy").textContent = "Link copied"; } catch { $("copy").textContent = "Copy the address from the address bar"; } };
+}
+}</script></body></html>

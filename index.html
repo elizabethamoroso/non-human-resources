@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Non-Human Resources: annual performance reviews for pets</title>
+<meta name="description" content="Report three offenses. HR writes your pet's official 2026 performance review. Page one is free.">
+<meta property="og:title" content="Your pet's 2026 performance review is due.">
+<meta property="og:description" content="Report three offenses. HR writes the file. Page one is free.">
+<meta property="og:image" content="https://elizabethamoroso.github.io/non-human-resources/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2323309a'/%3E%3Cg fill='%23ffe680'%3E%3Ccircle cx='8' cy='14' r='3'/%3E%3Ccircle cx='13' cy='8' r='3'/%3E%3Ccircle cx='19' cy='8' r='3'/%3E%3Ccircle cx='24' cy='14' r='3'/%3E%3Cellipse cx='16' cy='21' rx='7' ry='6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css"></head>
+<body class="site">
+<div class="w"><nav class="top"><a href="#top">Non-Human Resources</a><a href="#q">Questions</a></nav>
+<section class="hero" id="top"><div>
+<h1>Your <span id="hp">cat</span>’s 2026 performance review is due.</h1>
+<p>Report three offenses. We write the official HR file: a rating, incident reports, witness statements, and a decision on pay.</p>
+<a class="btn" href="#start">Report my pet</a>
+<p class="note" style="margin-top:16px">Page one is free. No account. It takes about one minute.</p></div>
+<div class="stack" id="sample"></div></section></div>
+
+<section class="band c" id="start"><div class="w"><h2>Open a file</h2>
+<form id="f" novalidate>
+<fieldset><legend>Who are we reviewing?</legend><div class="two">
+<label>Species<select id="pet"><option value="cat">Cat</option><option value="dog">Dog</option></select></label>
+<label>Name<input type="text" id="name" maxlength="18" autocomplete="off" placeholder="Biscuit"></label>
+<label>Pronoun<select id="pro"><option value="he">He</option><option value="she">She</option><option value="they">They</option></select></label></div></fieldset>
+<fieldset><legend>Pick three offenses</legend><div class="opts" id="bad"></div></fieldset>
+<fieldset><legend>Pick one thing they do well</legend><div class="opts" id="good"></div></fieldset>
+<fieldset><legend>For the record</legend><div class="two">
+<label>Your name, as supervisor<input type="text" id="boss" maxlength="24" autocomplete="off" placeholder="Optional"></label>
+<label>Something else they did<input type="text" id="note" maxlength="110" autocomplete="off" placeholder="Optional, in your words"></label>
+<label>ID photo, optional<input type="file" id="photo" accept="image/*"></label></div>
+<p class="note">The photo stays on your device. We never receive it.</p></fieldset>
+<div><p class="err" id="err" role="alert"></p><button class="btn" style="background:#23309a;color:#fff">Issue the review</button></div>
+</form></div></section>
+
+<section class="band carbon" id="result" hidden><div class="w res"><div><div id="p1"></div></div>
+<div class="buy"><h2><span id="rn"></span> has four more pages.</h2>
+<ul><li style="background:#ffe680">Goals and results<span>Six goals, scored one by one</span></li>
+<li style="background:#ffc4d3">Incident reports<span>All three incidents, with two witness statements</span></li>
+<li style="background:#ffc04d">Improvement plan and pay<span>The raise decision, and what the employee said</span></li>
+<li style="background:#fff">Final decision<span>One page to frame, signed with a paw</span></li></ul>
+<button class="btn main" id="pay"></button>
+<p class="note" style="margin:12px 0 4px">One payment. You get a 5-page PDF right away. Refund within 7 days if you don’t like it.</p>
+<button class="ln" id="save1">Save page one as an image, free</button></div></div></section>
+
+<section class="band p" id="q"><div class="w"><h2>Questions for HR</h2><div class="faq">
+<div><h3>What do I get for <span class="pr"></span>?</h3><p>The complete personnel file: five letter-size pages as a PDF. You can print it, send it, or read it aloud to the employee.</p></div>
+<div><h3>How is it written?</h3><p>We wrote the jokes. Your answers decide which ones go in the file. Your pet’s name, photo, and record do the rest.</p></div>
+<div><h3>I have two pets.</h3><p>Each employee has a separate file. Finish one, then open the next.</p></div>
+<div><h3>What do you keep?</h3><p>The payment page is run by Stripe. Stripe receives your pet’s name, your supervisor name, and your choices with the order. We never receive your photo or card number.</p></div>
+<div><h3>Can I get a refund?</h3><p>Yes, within 7 days. <span id="sup">Reply to your Stripe receipt.</span></p></div>
+<div><h3>Is this a real HR document?</h3><p>No. Your pet has no contract and never read the handbook.</p></div>
+</div></div></section>
+<div class="w end">Non-Human Resources is a joke shop for pet owners. It is not legal, medical, or employment advice.</div>
+<script src="config.js"></script><script src="content.js"></script><script src="vendor/html2canvas.min.js" defer></script><script src="doc.js"></script>
+<script>{
+const $ = i => document.getElementById(i), q = new URLSearchParams(location.search);
+const src = q.get("src") || "direct"; let photo = "";
+document.querySelectorAll(".pr").forEach(e => e.textContent = CONFIG.price);
+if (CONFIG.support) $("sup").textContent = "Write to " + CONFIG.support + ".";
+const sample = { cat: { pet: "cat", name: "Biscuit", pro: "he", bad: [0, 1, 2], good: 0, boss: "Sample file" }, dog: { pet: "dog", name: "Waffles", pro: "she", bad: [0, 1, 2], good: 0, boss: "Sample file" } };
+function draw() {
+  const p = $("pet").value, c = CONTENT[p];
+  $("hp").textContent = p; $("sample").innerHTML = buildSheets(sample[p])[0];
+  $("bad").innerHTML = c.bad.map((b, i) => `<label><input type="checkbox" name="bad" value="${i}">${esc(b.l)}</label>`).join("");
+  $("good").innerHTML = c.good.map((b, i) => `<label><input type="radio" name="good" value="${i}">${esc(b.l)}</label>`).join("");
+}
+const picked = n => [...document.querySelectorAll(`[name=${n}]:checked`)].map(e => +e.value);
+const limit = () => { const full = picked("bad").length >= 3; document.querySelectorAll("[name=bad]").forEach(e => e.disabled = full && !e.checked); };
+if (q.get("pet") === "dog") $("pet").value = "dog";
+draw(); $("pet").onchange = draw; $("bad").onchange = limit;
+$("photo").onchange = async e => {
+  const f = e.target.files[0]; photo = ""; if (!f) return;
+  try { // shrink and crop so that it fits in browser storage
+    const b = await createImageBitmap(f), c = document.createElement("canvas"), W = 500, H = 600, s = Math.max(W / b.width, H / b.height);
+    c.width = W; c.height = H; c.getContext("2d").drawImage(b, (W - b.width * s) / 2, (H - b.height * s) / 2, b.width * s, b.height * s);
+    photo = c.toDataURL("image/jpeg", .85); $("err").textContent = "";
+  } catch { $("err").textContent = "That photo did not open. Try a JPG or PNG, or continue without one."; }
+};
+let cur;
+function show(d, jump) {
+  cur = d; $("p1").innerHTML = buildSheets(d)[0]; $("rn").textContent = d.name;
+  $("pay").textContent = `Get ${d.name}’s complete file, ${CONFIG.price}`; $("result").hidden = false;
+  if (jump) $("result").scrollIntoView();
+}
+$("f").onsubmit = e => {
+  e.preventDefault();
+  const d = { pet: $("pet").value, name: $("name").value.trim(), pro: $("pro").value, bad: picked("bad"), good: picked("good")[0], boss: $("boss").value.trim().replace(/\|/g, ""), note: $("note").value.trim(), photo, src };
+  d.name = d.name.replace(/\|/g, "");
+  const m = !d.name ? "Add your pet’s name." : d.bad.length !== 3 ? `Pick three offenses. You have ${d.bad.length}.` : d.good === undefined ? "Pick one thing they do well." : "";
+  $("err").textContent = m; if (m) return;
+  store.set(d); show(d, true); window.goatcounter?.count?.({ path: "review-made", event: true });
+};
+$("pay").onclick = () => {
+  if (!CONFIG.payLink) { $("pay").textContent = "The payment desk opens soon"; return; }
+  store.set(cur); window.goatcounter?.count?.({ path: "pay-click", event: true });
+  location.href = CONFIG.payLink + "?client_reference_id=" + encodeOrder(cur);
+};
+$("save1").onclick = async e => { const b = e.target, t = b.textContent; b.textContent = "Making the image"; try { await savePage(cur, 0); b.textContent = t; } catch { b.textContent = "The image failed. Take a screenshot instead."; } };
+if (CONFIG.goat) { const s = document.createElement("script"); s.async = true; s.src = "https://gc.zgo.at/count.js"; s.dataset.goatcounter = `https://${CONFIG.goat}.goatcounter.com/count`; document.body.append(s); }
+}</script></body></html>
