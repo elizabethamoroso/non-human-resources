@@ -39,11 +39,12 @@
 <li style="background:#ffc04d">Improvement plan and pay<span>The raise decision, and what the employee said</span></li>
 <li style="background:#fff">Final decision<span>One page to frame, signed with a paw</span></li></ul>
 <button class="btn main" id="pay"></button>
-<p class="note" style="margin:12px 0 4px">One payment. You get a 5-page PDF right away. Refund within 7 days if you don’t like it.</p>
+<p class="note" style="margin:12px 0 4px">You choose the price: <span class="pr"></span> or more. One payment. You get a 5-page PDF right away. Refund within 7 days if you don’t like it.</p>
 <button class="ln" id="save1">Save page one as an image, free</button></div></div></section>
 
 <section class="band p" id="q"><div class="w"><h2>Questions for HR</h2><div class="faq">
-<div><h3>What do I get for <span class="pr"></span>?</h3><p>The complete personnel file: five letter-size pages as a PDF. You can print it, send it, or read it aloud to the employee.</p></div>
+<div><h3>What do I get if I pay?</h3><p>The complete personnel file: five letter-size pages as a PDF. You can print it, send it, or read it aloud to the employee.</p></div>
+<div><h3>What does it cost?</h3><p>You choose the price: <span class="pr"></span> or more. The payment page suggests <span class="sg5"></span>, and you can change it. Page one is always free.</p></div>
 <div><h3>How is it written?</h3><p>We wrote the jokes. Your answers decide which ones go in the file. Your pet’s name, photo, and record do the rest.</p></div>
 <div><h3>I have two pets.</h3><p>Each employee has a separate file. Finish one, then open the next.</p></div>
 <div><h3>What do you keep?</h3><p>The payment page is run by Stripe. Stripe receives your pet’s name, your supervisor name, and your choices with the order. We never receive your photo or card number.</p></div>
@@ -56,6 +57,7 @@
 const $ = i => document.getElementById(i), q = new URLSearchParams(location.search);
 const src = q.get("src") || "direct"; let photo = "";
 document.querySelectorAll(".pr").forEach(e => e.textContent = CONFIG.price);
+document.querySelectorAll(".sg5").forEach(e => e.textContent = CONFIG.suggest);
 if (CONFIG.support) $("sup").textContent = "Write to " + CONFIG.support + ".";
 const sample = { cat: { pet: "cat", name: "Biscuit", pro: "he", bad: [0, 1, 2], good: 0, boss: "Sample file" }, dog: { pet: "dog", name: "Waffles", pro: "she", bad: [0, 1, 2], good: 0, boss: "Sample file" } };
 function draw() {
@@ -79,7 +81,7 @@ $("photo").onchange = async e => {
 let cur;
 function show(d, jump) {
   cur = d; $("p1").innerHTML = buildSheets(d)[0]; $("rn").textContent = d.name;
-  $("pay").textContent = `Get ${d.name}’s complete file, ${CONFIG.price}`; $("result").hidden = false;
+  $("pay").textContent = `Get ${d.name}’s complete file, from ${CONFIG.price}`; $("result").hidden = false;
   if (jump) $("result").scrollIntoView();
 }
 $("f").onsubmit = e => {
