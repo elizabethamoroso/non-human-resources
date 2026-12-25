@@ -4,6 +4,6 @@ const CONFIG = {
   price: "$4",               // lowest price. The buyer can pay more.
   suggest: "$5",             // amount that the payment page shows first
   site: "elizabethamoroso.github.io/non-human-resources", // printed on every page. Change to the domain.
-  support: "",               // public support email
+  support: "hello@techstockstoday.com",               // public support email
   goat: ""                   // optional GoatCounter code for visit counts
 };
