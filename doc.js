@@ -41,8 +41,10 @@ function buildSheets(d) {
   const t = s => esc(s).replace(/\{(\w+)\}/g, (_, k) => k === "n" ? n : pr[k]);
   const bad = d.bad.map(i => c.bad[i]), good = c.good[d.good];
   const title = c.titles[h % c.titles.length];
-  const score = (1.6 + (h % 14) / 10).toFixed(1);
-  const verdict = score < 2.1 ? "Below expectations, and knows it" : score < 2.6 ? "Meets some expectations, ignores the rest" : "Meets expectations when watched";
+  // The overall rating is the true average of the six scores on page 2.
+  const marks = [4, 9, 14].map(k => 1 + (h >>> k) % 3), nameMark = d.pet === "cat" ? 1 : 3;
+  const score = ((marks[0] + marks[1] + marks[2] + 0 + nameMark + 5) / 6).toFixed(1);
+  const verdict = score < 1.9 ? "Below expectations, and knows it" : score < 2.3 ? "Meets some expectations, ignores the rest" : "Meets expectations when watched";
   const no = "26-" + String(1000 + h % 9000);
   const w = h % c.witness.length, wit = [c.witness[w], c.witness[(w + 2) % c.witness.length]];
   const head = (name, copy) => `<header class="fh"><div><b>Non-Human Resources</b><span>${c.dept} division</span></div><div class="r"><b>${name}</b><span>File ${no}. ${copy}</span></div></header>`;
@@ -64,9 +66,9 @@ function buildSheets(d) {
   const p2 = `<article class="sheet canary">${head("Form 2: Goals and results", "Canary copy")}
     <h2>${n} had six goals this year.</h2>
     <table><thead><tr><th>Goal</th><th>Result</th><th>Score</th></tr></thead><tbody>
-      ${bad.map((b, i) => row(b.k, b.r, [1, 2, 1][i] + "/5")).join("")}
+      ${bad.map((b, i) => row(b.k, b.r, marks[i] + "/5")).join("")}
       ${row("Contribution to rent", "$0.00", "0/5")}
-      ${row("Response to own name", d.pet === "cat" ? "Heard it. Took no action" : "Yes, and to all other names", d.pet === "cat" ? "1/5" : "3/5")}
+      ${row("Response to own name", d.pet === "cat" ? "Heard it. Took no action" : "Yes, and to all other names", nameMark + "/5")}
       ${row(good.k, good.r, "5/5")}</tbody></table>
     <h3>Comment from the reviewer</h3>
     <p class="ty">The score of 5 is correct. We checked it twice. It is the only reason that the overall rating is not lower, and ${n} appears to know this.</p>${foot(2)}</article>`;
